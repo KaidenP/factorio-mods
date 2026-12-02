@@ -11,7 +11,7 @@ a required `info.json`. The build tooling packages each mod into a
 
 ## Stack
 
-- Lua (Factorio 2.0 API, mod structure) — no Lua toolchain required to build
+- Lua (Factorio 2.1 API, mod structure) — no Lua toolchain required to build
 - Node.js 18+ for build tooling — **zero npm dependencies** (pure Node stdlib)
 - `scripts/zip.mjs` writes zips by hand (CRC-32 + "stored" method), so builds
   work anywhere Node runs, no `zip` binary needed.
@@ -35,11 +35,20 @@ Linux `~/.factorio/mods`). Override with `FACTORIO_MODS_DIR`.
 - `mods/<name>/` — one mod per directory. `info.json` holds `name` and
   `version`; the zip is named from those fields.
 - `mods/<name>/build.json` — optional; `{ "shared": ["lib"] }` restricts which
-  `shared/` subdirectories get copied into the mod at build time. Omit to copy
-  all of `shared/`.
+  `shared/` subdirectories get copied into the mod at build time. Use
+  `{ "shared": [] }` to copy none, or omit to copy all of `shared/`.
 - `mods/<name>/readme.md` — the Markdown "About" description submitted to the
   Factorio mod portal. Kept in the repo for version control; **not** packaged
   into the built zip (`build.mjs` skips it). Every mod has one.
+- `mods/<name>/scenarios/<scenario-name>/` — custom scenarios. `control.lua` is
+  the entry point (runs in the control stage, treated like a mod);
+  `description.json` (optional metadata) and `locale/` (name/description via
+  the `[scenario-name]` / `[scenario-description]` sections) live inside the
+  scenario folder. The build copies the whole `scenarios/` tree automatically.
+- `docs/factorio_api/` — offline copy of the Factorio modding API reference
+  (runtime + prototype, Obsidian markdown). Reference material only; never
+  packaged into mods. Source version is noted in `docs/factorio_api/Factorio API.md`;
+  re-sync from `../ComfyFactorio/docs/factorio_api/`.
 - `shared/` — Lua code shared across mods. Copied into each mod (as
   `shared/…`) at build time, then `require("shared.lib.foo")` from the mod.
 - `scripts/build.mjs` — orchestration (discover, stage, zip, install, watch).
@@ -86,3 +95,9 @@ runs `npm run build`.
 `info.json`'s `description` is the separate, short plain-text summary shown in
 the in-game mod manager. The build does not package `readme.md`; publish by
 copy-pasting its contents into the portal's description field.
+
+### 8. `factorio_version` must match the installed game
+Factorio is strict: a mod with `"factorio_version": "2.0"` will not load in a
+2.1 client ("Incompatible Factorio version"). This repo targets **Factorio 2.1**
+(the dev game and the `docs/factorio_api/` snapshot are 2.1). Set
+`"factorio_version": "2.1"` for new mods.
