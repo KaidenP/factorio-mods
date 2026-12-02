@@ -1,0 +1,8 @@
+---------------------------------------------------------------------------------------------------
+Version: 0.1.0
+Date: (unreleased)
+  Initial release.
+    - Added the DataDumper scenario.
+    - Writes the complete prototype definitions (data.raw) to script-output/cd-datadumper/data-raw.json.
+    - Writes runtime prototype data to script-output/cd-datadumper/dump.json when the scenario starts.
+---------------------------------------------------------------------------------------------------

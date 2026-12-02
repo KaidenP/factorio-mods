@@ -1,0 +1,11 @@
+{
+  "name": "cd-datadumper",
+  "version": "0.1.0",
+  "title": "DataDumper",
+  "author": "KaidenP",
+  "contact": "",
+  "homepage": "https://github.com/KaidenP/factorio-mods",
+  "description": "Adds the DataDumper scenario, which exports Factorio prototype data (items, recipes, technologies, entities, fluids, tiles and more) to JSON files in the script-output folder.",
+  "factorio_version": "2.1",
+  "dependencies": ["base >= 2.0"]
+}
