@@ -1,0 +1,13 @@
+{
+  "name": "cd-solar-calc",
+  "version": "0.6.0",
+  "title": "Solar Calculator",
+  "author": "KaidenP",
+  "homepage": "https://github.com/KaidenP/factorio-mods",
+  "factorio_version": "2.1",
+  "dependencies": [
+    "base >= 2.1.0",
+    "flib >= 0.15.0"
+  ],
+  "description": "Fork of Solar Calculator (by Kaktusbot) updated for Factorio 2.1. Calculates the real average power your solar panels produce on any surface, or how many panels and accumulators you need for a target average. Supports modded panels and accumulators, quality, and all Space Age planets."
+}
